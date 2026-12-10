@@ -1,5 +1,5 @@
 1. [x] Create `backend/internal/platform/paths.go` with `DataDir()`
-2. [ ] Create `backend/internal/platform/paths_test.go` to check the Linux and Windows paths
+2. [X] Create `backend/internal/platform/paths_test.go` to check the Linux and Windows paths
 3. [ ] Create `backend/internal/config/config.go` with settings load and save
 4. [ ] Save config to `DataDir()/config.json`
 5. [ ] Add defaults: data dir, default RAM, default Java path

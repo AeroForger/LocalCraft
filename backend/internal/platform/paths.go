@@ -7,8 +7,12 @@ import (
 )
 
 func DataDir() (string, error) {
-	if runtime.GOOS == "windows" {
-		appData := os.Getenv("APPDATA")
+	return dataDir(runtime.GOOS, os.Getenv)
+}
+
+func dataDir(goos string, getenv func(string) string) (string, error) {
+	if goos == "windows" {
+		appData := getenv("APPDATA")
 		if appData == "" {
 			return "", os.ErrNotExist
 		}
