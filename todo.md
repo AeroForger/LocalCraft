@@ -31,12 +31,13 @@
 31. [ ] Build the settings tab in `frontend/src/views/`
 32. [ ] Add `.gitkeep` to empty folders, or delete them
 33. [ ] Add `.gitignore` with the entries from earlier
-34. [ ] Move anything from `scratch/` that you want to keep into the right package
+34. [ ] Move anything from `scratch/` i want to keep into the right package
 35. [ ] Create `backend/internal/modrinth/client.go` with search and version lookup
 36. [ ] Add the mods/plugins tab in the dashboard, hidden for Vanilla
 37. [ ] Create `packaging/linux/install.sh` to download the binary
 38. [ ] Create the Windows installer script in `packaging/windows/`
-39. [ ] Write a README with install and run steps
+39. [X] Make the logo
+40. [ ] Write a README with install and run steps
 
 
 P.S:
