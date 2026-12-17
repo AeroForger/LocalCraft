@@ -1,5 +1,10 @@
 package config
 
+import (
+	"encoding/json"
+	"os"
+)
+
 type Difficulty int
 
 const (
@@ -33,4 +38,34 @@ func defaultConfig() *config {
 		Hardcore:           false,
 		PvP:                true,
 	}
+}
+
+func saveConfig(cfg *config, path string) error {
+
+	data, err := json.MarshalIndent(cfg, "", "  ")
+	if err != nil {
+		return err
+	}
+	err = os.WriteFile(path, data, 0644)
+	print("Saving config to ", path, "\n")
+
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+func loadConfig(path string) (*config, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return defaultConfig(), nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	cfg := defaultConfig()
+	if err := json.Unmarshal(data, cfg); err != nil {
+		return nil, err
+	}
+	return cfg, nil
 }
