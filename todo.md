@@ -43,3 +43,5 @@
 P.S:
 
 `X` means Completed and `-` means currently in progress
+
+DataDir() is a path from `backend/internal/platform/paths.go`, it refers to `~/.localcraft/` or `APPDATA/localcraft` 
