@@ -2,6 +2,7 @@ package config
 
 import (
 	"encoding/json"
+	"errors"
 	"os"
 )
 
@@ -47,8 +48,6 @@ func saveConfig(cfg *config, path string) error {
 		return err
 	}
 	err = os.WriteFile(path, data, 0644)
-	print("Saving config to ", path, "\n")
-
 	if err != nil {
 		return err
 	}
@@ -57,7 +56,7 @@ func saveConfig(cfg *config, path string) error {
 
 func loadConfig(path string) (*config, error) {
 	data, err := os.ReadFile(path)
-	if err != nil {
+	if errors.Is(err, os.ErrNotExist) {
 		return defaultConfig(), nil
 	}
 	if err != nil {
