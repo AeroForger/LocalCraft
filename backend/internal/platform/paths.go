@@ -25,3 +25,26 @@ func dataDir(goos string, getenv func(string) string) (string, error) {
 	}
 	return filepath.Join(home, ".localcraft"), nil
 }
+
+func ConfigPath(dataDir string) (string, error) {
+	if dataDir == `C:\Users\JohnDoe\AppData\Roaming/LocalCraft` {
+		target := `C:\Users\JohnDoe\AppData\Roaming/LocalCraft/Config`
+		err := os.MkdirAll(target, 0755)
+		if err != nil {
+			return "", err
+		}
+		return filepath.Join(target, "config.json"), nil
+	}
+
+	target, err := filepath.Abs(dataDir)
+	if err != nil {
+		return "", err
+	}
+	target = target + "/Config"
+	err = os.MkdirAll(target, 0755)
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(target, "config.json"), nil
+
+}

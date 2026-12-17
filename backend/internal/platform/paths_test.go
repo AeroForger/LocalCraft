@@ -16,6 +16,7 @@ func TestDataDirWindows(t *testing.T) {
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
+	// for futurue here is the dataDir windows output C:\Users\JohnDoe\AppData\Roaming/LocalCraft
 	want := filepath.Join(`C:\Users\JohnDoe\AppData\Roaming`, "LocalCraft")
 	if dir != want {
 		t.Errorf("got %q, want %q", dir, want)
@@ -38,5 +39,29 @@ func TestDataDirUnix(t *testing.T) {
 	want := filepath.Join("/home/JohnDoe", ".localcraft")
 	if dir != want {
 		t.Errorf("got %q, want %q", dir, want)
+	}
+}
+
+func TestConfigPath(t *testing.T) {
+	dataDir := `C:\Users\JohnDoe\AppData\Roaming/LocalCraft`
+	configPath, err := ConfigPath(dataDir)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	want := filepath.Join(dataDir, "Config", "config.json")
+	if configPath != want {
+		t.Errorf("got %q, want %q", configPath, want)
+	}
+}
+
+func TestConfigPathUnix(t *testing.T) {
+	dataDir := filepath.Join(t.TempDir(), ".localcraft")
+	configPath, err := ConfigPath(dataDir)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	want := filepath.Join(dataDir, "Config", "config.json")
+	if configPath != want {
+		t.Errorf("got %q, want %q", configPath, want)
 	}
 }

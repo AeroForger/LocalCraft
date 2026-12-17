@@ -3,7 +3,7 @@
 3. [X] Create `backend/internal/config/config.go` with settings load and save
 4. [X] Save config to `DataDir()/config.json`
 5. [X] Add defaults: data dir, default RAM, default Java path
-6. [-] Create `backend/internal/config/config_test.go`
+6. [X] Create `backend/internal/config/config_test.go`
 7. [ ] Create `backend/internal/download/download.go` with a basic HTTP downloader
 8. [ ] Add checksum verification (SHA-1 or SHA-256) to `download.go`
 9. [ ] Add progress reporting to `download.go`
